@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melodify - Music Playlist App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div id="app-container">
+        <div id="register-page" class="page active">
+            <h2>Daftar Sekarang! 🎶</h2>
+            <input type="email" id="reg-email" placeholder="Email" required>
+            <input type="text" id="reg-username" placeholder="Username" required>
+            <input type="password" id="reg-password" placeholder="Password" required>
+            <button onclick="registerUser()">Daftar</button>
+            <p>Sudah punya akun? <a href="#" onclick="showPage('login-page')">Login di sini</a></p>
+        </div>
+
+        <div id="login-page" class="page">
+            <h2>Masuk ke Akunmu ✨</h2>
+            <input type="text" id="login-username" placeholder="Username" required>
+            <input type="password" id="login-password" placeholder="Password" required>
+            <button onclick="loginUser()">Login</button>
+            <p>Belum punya akun? <a href="#" onclick="showPage('register-page')">Daftar</a></p>
+        </div>
+
+        <div id="home-page" class="page">
+            <div class="home-header">
+                <h1 id="welcome-message">Hai!</h1>
+                <button class="logout-btn" onclick="logoutUser()">Logout</button>
+            </div>
+            
+            <h3 class="playlist-heading">Pilih Playlist Mu</h3>
+            <div id="playlists-list">
+                </div>
+            <div class="action-box" onclick="showCreatePlaylistPage()">
+                <p>➕ Buat Playlist</p>
+            </div>
+        </div>
+
+        <div id="create-edit-playlist-page" class="page">
+            <h2 id="playlist-form-title">Buat Playlist Baru</h2>
+
+            <div class="playlist-header-input">
+                <input type="text" id="playlist-title-input" placeholder="Judul Playlist">
+                <input type="hidden" id="editing-playlist-id">
+            </div>
+
+            <div id="songs-container">
+                <div class="song-item">
+                    <input type="text" class="song-title-input" placeholder="Judul Lagu">
+                    <input type="url" class="song-link-input" placeholder="Link YT Music">
+                    <button class="remove-song-btn" onclick="this.parentElement.remove()" title="Hapus Lagu"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+
+            <button class="add-song-btn" onclick="addSongInput()">
+                <i class="fas fa-plus"></i>
+            </button>
+
+            <div class="form-actions">
+                <button class="cancel-btn" onclick="showPage('home-page')">Batal</button>
+                <button class="save-btn" onclick="savePlaylist()">Simpan</button>
+            </div>
+            
+            <button id="delete-playlist-btn" class="delete-btn" onclick="deletePlaylist()" style="display:none;">
+                <i class="fas fa-trash"></i> Hapus Playlist Ini
+            </button>
+        </div>
+
+        <div id="detail-playlist-page" class="page">
+            <div class="detail-header">
+                <button class="back-btn" onclick="showPage('home-page')"><i class="fas fa-arrow-left"></i></button>
+                <h2 id="detail-playlist-title">Nama Playlist</h2>
+                <button class="edit-btn" onclick="toggleDetailMenu(event)">
+                    <i class="fas fa-ellipsis-v"></i>
+                </button>
+                <div id="detail-menu" class="dropdown-menu">
+                    <a href="#" onclick="showEditPlaylistPage(currentViewingPlaylistId)">Edit Playlist</a>
+                </div>
+            </div>
+            <div id="detail-songs-container">
+                </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

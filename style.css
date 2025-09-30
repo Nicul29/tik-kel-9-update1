@@ -1,0 +1,346 @@
+/* PALET WARNA HANGAT & NYAMAN (COZY) */
+:root {
+    --primary-color: #4A3728;   /* Cokelat Espresso (Tombol, Teks Utama) */
+    --secondary-color: #FF7043;  /* Oranye Coral (Aksen Kuat) */
+    --card-bg: #F5EBE0;        /* Krem Susu (Latar Belakang Kotak Aplikasi - Bukan Putih) */
+    --bg-color: #EDE0D4;        /* Krem Pucat (Latar Belakang Item Playlist/Lagu) */
+    --border-color: #B0A195;     /* Cokelat Muda Hangat (Border Input) */
+    --cancel-color: #FF7043;     /* Oranye Coral (Warna Tombol BATAL) */
+    --delete-color: #DC3545;     /* Merah Cerah (Aksi Hapus) */
+    --delete-dark: #b02a24;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    /* PASTIKAN PATH GAMBAR ANDA BENAR */
+    background-image: url('music.jpg'); 
+    background-size: cover; 
+    background-position: center; 
+    background-repeat: no-repeat;
+    background-attachment: fixed; 
+    background-color: var(--primary-color); 
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+#app-container {
+    width: 100%;
+    max-width: 400px;
+    background-color: var(--card-bg); 
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4); 
+    padding: 30px;
+}
+
+/* Halaman */
+.page {
+    display: none;
+    animation: fadeIn 0.5s ease-out;
+}
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Input & Button Styling */
+input[type="text"], input[type="password"], input[type="email"], input[type="url"] {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+    background-color: var(--bg-color); 
+    color: var(--primary-color);
+}
+
+input:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    font-weight: bold;
+}
+
+/* Primary Button: LOGIN, DAFTAR, SIMPAN (COKELAT ESPRESSO) */
+/* Selektor yang lebih spesifik untuk menimpa default browser */
+.page button:not(.cancel-btn, .delete-btn, .add-song-btn, .back-btn, .edit-btn, .logout-btn, .remove-song-btn) {
+    background-color: var(--primary-color) !important; 
+    color: white;
+}
+
+.page button:not(.cancel-btn, .delete-btn, .add-song-btn, .back-btn, .edit-btn, .logout-btn, .remove-song-btn):hover {
+    background-color: #6D5340 !important; 
+}
+
+/* Pengecualian khusus untuk Tombol SIMPAN jika selector di atas kurang kuat */
+.save-btn {
+    background-color: var(--primary-color) !important;
+    color: white !important;
+}
+
+.save-btn:hover {
+    background-color: #6D5340 !important;
+}
+
+/* Cancel Button (Oranye Coral) */
+.cancel-btn {
+    background-color: var(--cancel-color); 
+    color: white;
+}
+
+.cancel-btn:hover {
+    background-color: #e5643d; 
+}
+
+/* Delete Button */
+.delete-btn {
+    background-color: var(--delete-color); 
+    color: white;
+    margin-top: 20px;
+}
+.delete-btn:hover {
+    background-color: var(--delete-dark);
+}
+
+/* Home Page */
+h1, h2, h3 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+.playlist-heading {
+    margin-top: 30px;
+    font-weight: 600;
+}
+
+/* Home Header & Logout Button */
+.home-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+#welcome-message {
+    margin-bottom: 0;
+    font-size: 24px;
+    flex-grow: 1;
+}
+
+.logout-btn {
+    width: auto;
+    padding: 8px 15px;
+    margin: 0;
+    background-color: transparent; 
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+.logout-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
+    transform: none;
+}
+
+
+/* "Buat Playlist" Box */
+.action-box {
+    padding: 20px;
+    border: 2px dashed var(--secondary-color);
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    margin-top: 20px;
+    color: var(--primary-color);
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+.action-box:hover {
+    background-color: var(--bg-color);
+}
+
+/* Playlist Item */
+.playlist-item {
+    background-color: var(--bg-color); 
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    color: var(--primary-color);
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+.playlist-item:hover {
+    background-color: #d1c6b8; 
+}
+
+/* Create/Edit Playlist Page */
+.playlist-header-input {
+    margin-bottom: 20px;
+}
+.playlist-header-input input {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.song-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border-color);
+    padding: 10px;
+    border-radius: 8px;
+    position: relative;
+    padding-right: 35px; 
+}
+
+.song-item input {
+    margin-bottom: 0;
+    flex-grow: 1;
+}
+.song-item .song-title-input {
+    width: 45%; 
+}
+.song-item .song-link-input {
+    width: 55%; 
+}
+
+.remove-song-btn {
+    background: none;
+    border: none;
+    color: var(--delete-color);
+    font-size: 18px;
+    cursor: pointer;
+    width: auto;
+    padding: 0;
+    margin: 0;
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Lingkaran Tambah Lagu (Oranye Coral) */
+.add-song-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: block;
+    margin: 20px auto 30px auto;
+    background-color: var(--secondary-color);
+    color: white;
+    font-size: 24px;
+    line-height: 50px;
+    padding: 0;
+    box-shadow: 0 4px 10px rgba(255, 112, 67, 0.5); 
+}
+.add-song-btn:hover {
+    background-color: #e5643d;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+}
+.form-actions button {
+    flex: 1;
+}
+
+/* Detail Playlist Page (View Playlist) */
+.detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    position: relative; 
+}
+.back-btn, .edit-btn {
+    width: 35px;
+    height: 35px;
+    padding: 0;
+    background: none;
+    color: var(--primary-color);
+    font-size: 20px;
+    margin: 0;
+}
+.back-btn:hover, .edit-btn:hover {
+    color: var(--secondary-color);
+}
+#detail-playlist-title {
+    margin: 0;
+    flex-grow: 1;
+    text-align: center;
+}
+
+.detail-song-item {
+    display: flex;
+    justify-content: space-between;
+    background-color: var(--bg-color);
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+.detail-song-item .song-title {
+    font-weight: 600;
+    color: var(--primary-color);
+    flex-basis: 70%;
+}
+.detail-song-item .song-link a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+    flex-basis: 30%;
+    text-align: right;
+}
+.detail-song-item .song-link a:hover {
+    color: var(--primary-color);
+}
+
+/* Dropdown Menu (Menu Edit) */
+.dropdown-menu {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    background-color: var(--card-bg); 
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+    min-width: 150px;
+    display: none;
+}
+.dropdown-menu a {
+    display: block;
+    padding: 10px 15px;
+    text-decoration: none;
+    color: var(--primary-color);
+    font-size: 14px;
+}
+.dropdown-menu a:hover {
+    background-color: var(--bg-color);
+}
